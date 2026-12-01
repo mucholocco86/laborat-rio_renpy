@@ -41,7 +41,7 @@ init 1999 screen choice(items):
                         xminimum (persistent.wells_choice_width if persistent.wells_choice_width is not None else 920)
                         xmaximum (persistent.wells_choice_width if persistent.wells_choice_width is not None else 920)
 
-                        text caption:
+                        text __(caption) substitute False:
                             style "wells_choice_text"
                             size (persistent.wells_choice_size if persistent.wells_choice_size is not None else gui.choice_button_text_size)
                             xalign 0.5
@@ -74,8 +74,10 @@ init 1999 screen choice(items):
                         caption = i[0]
                         action = i[1]
 
-                textbutton caption:
+                textbutton __(caption):
+                    substitute False
                     action action
+
                     text_size (persistent.wells_choice_size if persistent.wells_choice_size is not None else gui.choice_button_text_size)
                     xalign 0.5
                     text_align 0.5
