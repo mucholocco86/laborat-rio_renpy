@@ -63,7 +63,7 @@ init python:
         persistent.wells_multiple_text_size = 25
         persistent.wells_multiple_name_dialogue_spacing = 0
 
-        persistent.wells_choice_size = gui.choice_button_text_size if gui.choice_button_text_size is not None else 33
+        persistent.wells_choice_size = getattr(gui, "choice_button_text_size", None) or 33
         persistent.wells_choice_spacing = gui.choice_spacing if gui.choice_spacing is not None else 10
         persistent.wells_choice_width = 920
         persistent.wells_choice_xpos = 0.5
@@ -185,7 +185,7 @@ init -1 python:
         persistent.wells_multiple_name_dialogue_spacing = 0
 
     if persistent.wells_choice_size is None:
-        persistent.wells_choice_size = gui.choice_button_text_size if gui.choice_button_text_size is not None else 33
+        persistent.wells_choice_size = getattr(gui, "choice_button_text_size", None) or 33
     if persistent.wells_choice_spacing is None:
         persistent.wells_choice_spacing = gui.choice_spacing if gui.choice_spacing is not None else 10
     if persistent.wells_choice_width is None:
